@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36327.8
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Api-AgViagem", "Api-AgViagem\Api-AgViagem.csproj", "{60D572E5-730C-41F4-92E1-48463D4F8C4E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{60D572E5-730C-41F4-92E1-48463D4F8C4E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{60D572E5-730C-41F4-92E1-48463D4F8C4E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{60D572E5-730C-41F4-92E1-48463D4F8C4E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{60D572E5-730C-41F4-92E1-48463D4F8C4E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {42073882-9371-41C0-9D61-ED824B671EE1}
+	EndGlobalSection
+EndGlobal

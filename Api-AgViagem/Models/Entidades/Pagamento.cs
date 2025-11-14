@@ -1,0 +1,16 @@
+﻿using Api_AgViagem.Models.Enums;
+
+namespace Api_AgViagem.Models.Entidades
+{
+    public class Pagamento
+    {
+        public Guid Id { get; set; } = Guid.NewGuid();
+        public Guid ReservaId { get; set; }
+        public Reserva Reserva { get; set; } = default!;
+
+        public decimal Valor    { get; set; }
+        public string MetodoPagamento { get; set; } = "Cartao";
+        public DateTime DataPagamento { get; set; }=DateTime.Now;
+        public StatuPagamento Status { get; set; } 
+    }
+}
