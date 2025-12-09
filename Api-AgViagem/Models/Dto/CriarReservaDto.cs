@@ -2,13 +2,11 @@
 
 namespace Api_AgViagem.Models.Entidades
 {
-    public class CriarReservaDto
-    {
-        public string? NomeUsuario { get; set; }
-        public string? NomePacote { get; set; }
+  
+public class CriarReservaDto {
+        public string NomeUsuario { get; set; } = default!; 
+        public string NomePacote { get; set; } = default!;
+        public string NomeCidade { get; set; } = default!;
         public int QuantidadePessoas { get; set; }
-        public DateTime DataReserva { get; set; } = DateTime.Now;
-        public DateTime DataViagem { get; set; }
-       // public StatuReserva StatuReserva { get; set; }
-    }
+        public DateTime DataViagem { get; set; } }
 }

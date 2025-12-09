@@ -1,14 +1,22 @@
-﻿using Api_AgViagem.Models.Entidades;
+﻿using Api_AgViagem.Models.Dto;
+using Api_AgViagem.Models.DTOs.Pagamento;
+using Api_AgViagem.Models.Entidades;
 
 namespace Api_AgViagem.Servicos.Repositorio.Interface
 {
     public interface IPagamento
     {
-        Task<IEnumerable<Pagamento>> ListarPagamento();
-        Task<Pagamento?> ListaPagamentoId(Guid id);
-        Task<Pagamento> CriarPagamento(Pagamento pagamento);
-        Task<Pagamento?> AtualizarPagamento(Guid id,Pagamento pagamento);
-        Task<Pagamento?> DeletePagamento(Guid id);
+        Task<List<PagamentoComReservaDto>> ObterTodosPagamentosAsync();
        
+        Task<ResultadoPagamentoDto> ProcessarPagamentoAsync(CriarPagamentoDto dto);
+        Task<PagamentoComReservaDto?> ObterPagamentoPorIdAsync(Guid pagamentoId);
+        Task<List<PagamentoDto>> ObterPagamentosPorReservaAsync(Guid reservaId);
+        Task<ConsultarStatusDto?> ConsultarStatusPagamentoAsync(Guid pagamentoId);
+        Task<ResultadoPagamentoDto> AtualizarStatusAsync(Guid pagamentoId, AtualizarStatusDto dto);
+        Task<ResultadoPagamentoDto> EstornarPagamentoAsync(Guid pagamentoId);
+        Task<ResultadoPagamentoDto> ConfirmarPagamentoAsync(Guid pagamentoId);
+        Task<ResultadoPagamentoDto> CancelarPagamentoAsync(Guid pagamentoId);
+        Task<List<PagamentoDto>> ObterPagamentosPorStatusAsync(string status);
+
     }
 }

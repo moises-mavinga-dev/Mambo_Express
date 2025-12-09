@@ -13,6 +13,7 @@ namespace Api_AgViagem.Servicos.Repositorio.Interface
         Task<Reserva?> DeletarReservaAsync(Guid id);
 
         Task<IEnumerable<Reserva>> ListarReservasPorUsuarioAsync(string usuarioId);
+
        
 
 

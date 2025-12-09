@@ -19,65 +19,74 @@ namespace Api_AgViagem.Servicos.Repositorio.InterfaceClass
         
         public async Task<IEnumerable<Reserva>> LisrtarReservaAsync()
         {
-            return await _appDbContext.Reservas.ToListAsync();
+            return await _appDbContext.Reservas
+            .Include(r => r.Pacote)
+            .Include(r => r.Pagamento)
+            .ToListAsync();
         }
 
         public async Task<Reserva?> ListarResevaIdAsync(Guid id)
         {
-            var ReservId= await _appDbContext.Reservas.FirstOrDefaultAsync(x => x.Id.Equals(id));
-
-            if (ReservId == null)
-            {
-                return null;
-            }
-
-            return ReservId;
+            return await _appDbContext.Reservas
+            .Include(r => r.Pagamento)
+            .Include(r => r.Pacote)
+            .ThenInclude(p => p.Destino)
+            .FirstOrDefaultAsync(r => r.Id == id);
         }
 
-        public async Task<ReservaResponseDto> CriarReservaAsync(CriarReservaDto dto)
-        {
-            var usuario = await _appDbContext.Users
-                .FirstOrDefaultAsync(u => u.NomeUsuario == dto.NomeUsuario);
+       public async Task<ReservaResponseDto> CriarReservaAsync(CriarReservaDto dto)
+{
+    var usuario = await _appDbContext.Users
+        .FirstOrDefaultAsync(u => u.NomeUsuario.Trim().ToLower() == dto.NomeUsuario.Trim().ToLower());
 
-            if (usuario == null)
-                throw new Exception($"Usuário '{dto.NomeUsuario}' não encontrado");
+    if (usuario == null)
+    {
+        throw new Exception($"Usuário '{dto.NomeUsuario}' não encontrado");
+    }
 
-            var pacote = await _appDbContext.Pacotes
-                .FirstOrDefaultAsync(p => p.NomePacote == dto.NomePacote);
+    // Buscar o pacote já incluindo e validando o destino
+    var pacote = await _appDbContext.Pacotes
+        .Include(p => p.Destino)
+        .FirstOrDefaultAsync(p => p.NomePacote == dto.NomePacote 
+                                && p.Destino.NomeCidade == dto.NomeCidade);
 
-            if (pacote == null)
-                throw new Exception($"Pacote '{dto.NomePacote}' não encontrado");
+    if (pacote == null)
+    {
+        throw new Exception($"Pacote '{dto.NomePacote}' não encontrado para o destino '{dto.NomeCidade}'");
+    }
 
-            // Validar datas
-            if (dto.DataViagem < dto.DataReserva)
-                throw new Exception("Data da viagem não pode ser anterior à data da reserva");
+    if (dto.DataViagem < DateTime.Now)
+        throw new Exception("Data da viagem não pode estar no passado");
 
-            if (dto.DataViagem < DateTime.Now)
-                throw new Exception("Data da viagem não pode estar no passado");
+    var reserva = new Reserva
+    {
+        UsuarioId = usuario.Id,
+        DestinoId = pacote.DestinoId, // Pegar do pacote
+        PacoteId = pacote.Id,
+        DataReserva = DateTime.Now,
+        DataViagem = dto.DataViagem,
+        QuantidadePessoas = dto.QuantidadePessoas,
+        ValorTotal = dto.QuantidadePessoas * pacote.Preco,
+        StatuReserva = StatuReserva.Pendente
+        
+    };
 
+    await _appDbContext.Reservas.AddAsync(reserva);
+    await _appDbContext.SaveChangesAsync();
 
-            var reserva = new Reserva
-            {
-               
-                UsuarioId = usuario.Id,
-                PacoteId = pacote.Id,
-                DataReserva = DateTime.Now,
-                DataViagem=DateTime.Now
-            };
-
-            _appDbContext.Reservas.Add(reserva);
-            await _appDbContext.SaveChangesAsync();
-            
-           return new ReservaResponseDto
-           {
-               NomeUsuario = usuario.NomeUsuario,
-                NomePacote = pacote.NomePacote,
-                QuantidadePessoas=reserva.QuantidadePessoas,
-                DataReserva = reserva.DataReserva,
-                DataViagem=reserva.DataViagem
-            };
-        }
-
+    return new ReservaResponseDto
+    {
+        Id = reserva.Id,
+        NomeUsuario = usuario.NomeUsuario,
+        NomePacote = pacote.NomePacote,
+        NomeCidade = pacote.Destino.NomeCidade,
+        QuantidadePessoas = reserva.QuantidadePessoas,
+        ValorTotal = reserva.ValorTotal,
+        DataReserva = reserva.DataReserva,
+        DataViagem = reserva.DataViagem,
+        Status = reserva.StatuReserva.ToString()
+    };
+}
 
 
         /*  public async Task<Reserva> CriarReservaAsync(Reserva reserva)
@@ -90,51 +99,48 @@ namespace Api_AgViagem.Servicos.Repositorio.InterfaceClass
          }*/
         public async Task<Reserva?> AtualizarReservaAsync(Guid id, Reserva reserva)
         {
-            var ReservId = await _appDbContext.Reservas.FirstOrDefaultAsync(x => x.Id.Equals(id));
-            if(ReservId == null)
-            {
-                return null;
-            }
+            var reservaExistente = await _appDbContext.Reservas.FirstOrDefaultAsync(r => r.Id == id);
+            if (reservaExistente == null) return null;
 
-           
-            // ReservId.UsuarioId = reserva.UsuarioId;
-            ReservId.StatuReserva= reserva.StatuReserva;
-            ReservId.PacoteId = reserva.PacoteId;
-           // ReservId.Pagamento= reserva.Pagamento;
-            ReservId.StatuReserva = reserva.StatuReserva;
-            ReservId.DataReserva = reserva.DataReserva;
+
+            reservaExistente.PacoteId = reserva.PacoteId;
+            reservaExistente.DataReserva = reserva.DataReserva;
+            reservaExistente.DataViagem = reserva.DataViagem;
+            reservaExistente.QuantidadePessoas = reserva.QuantidadePessoas;
+            reservaExistente.ValorTotal = reserva.ValorTotal;
+            reservaExistente.StatuReserva = reserva.StatuReserva; // Enum
+
+
             await _appDbContext.SaveChangesAsync();
-            return ReservId;
+            return reservaExistente;
         }
 
         public async Task<Reserva?> DeletarReservaAsync(Guid id)
         {
-            var ReservId = await _appDbContext.Reservas.FirstOrDefaultAsync(x => x.Id.Equals(id));
-            if (ReservId == null)
-            {
-                return null;
-            }
+            var reservaExistente = await _appDbContext.Reservas.FirstOrDefaultAsync(r => r.Id == id);
+            if (reservaExistente == null) return null;
 
-            _appDbContext.Reservas.Remove(ReservId);
+
+            _appDbContext.Reservas.Remove(reservaExistente);
             await _appDbContext.SaveChangesAsync();
-            return ReservId;
+
+            return reservaExistente;
         }
 
         public async Task<IEnumerable<Reserva>> ListarReservasPorUsuarioAsync(string usuarioId)
         {
             return await _appDbContext.Reservas
-                .Include(r => r.Pacote) // Inclui os dados do pacote
-                    .ThenInclude(p => p.Destino) // Se precisar do destino também
-                .Include(r => r.Pagamento) // Inclui pagamento se existir
-                .Where(r => r.UsuarioId == usuarioId)
-                .OrderByDescending(r => r.DataReserva) // Mais recentes primeiro
-                .ToListAsync();
+            .Include(r => r.Pacote)
+            .ThenInclude(p => p.Destino)
+            .Include(r => r.Pagamento)
+            .Where(r => r.UsuarioId == usuarioId)
+            .OrderByDescending(r => r.DataReserva)
+            .ToListAsync();
         }
-
-
-
-
-
-
     }
+
+
+
+
 }
+

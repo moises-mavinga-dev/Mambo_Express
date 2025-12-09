@@ -2,7 +2,13 @@
 {
     public enum StatuPagamento
     {
-        Aprovado=0,
-        NaoAprovado=1,
+        Pendente ,
+        Processando,
+        Aprovado ,
+        Recusado ,
+        Cancelado,
+        Estornado ,
+        Expirado ,
+        AguardandoConfirmacao
     }
 }

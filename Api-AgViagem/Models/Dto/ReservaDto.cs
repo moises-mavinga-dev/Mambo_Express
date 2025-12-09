@@ -7,8 +7,10 @@ namespace Api_AgViagem.Models.Dto
     {
         public Guid Id { get; set; } = Guid.NewGuid();
         public string? UsuarioId { get; set; }
-        public Usuario Usuario { get; set; }
-
+        public Usuario? Usuario { get; set; }
+        public Guid DestinoId { get; set; }
+        public Destino? Destino { get; set; }
+        
         public Guid PacoteId { get; set; }
         public Pacote Pacote { get; set; } = default!;
 

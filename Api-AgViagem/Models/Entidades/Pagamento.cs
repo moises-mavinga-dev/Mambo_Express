@@ -11,6 +11,7 @@ namespace Api_AgViagem.Models.Entidades
         public decimal Valor    { get; set; }
         public string MetodoPagamento { get; set; } = "Cartao";
         public DateTime DataPagamento { get; set; }=DateTime.Now;
-        public StatuPagamento Status { get; set; } 
+        public StatuPagamento Status { get; set; }
+        public string CodigoTransacao { get; set; } = Guid.NewGuid().ToString("N").ToUpper();
     }
 }

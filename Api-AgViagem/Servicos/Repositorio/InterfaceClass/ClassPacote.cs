@@ -49,7 +49,7 @@ namespace Api_AgViagem.Servicos.Repositorio.InterfaceClass
             }
 
             pacoteId.NomePacote=pacote.NomePacote;
-            pacoteId.PrecoPorPessoa=pacote.PrecoPorPessoa;
+            pacoteId.Preco=pacote.Preco;
             pacoteId.Duracao=pacote.Duracao;
             pacoteId.VagasDisponiveis = pacote.VagasDisponiveis;
             pacoteId.DestinoId = pacote.DestinoId;

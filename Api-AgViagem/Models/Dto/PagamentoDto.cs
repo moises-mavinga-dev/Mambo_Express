@@ -1,21 +1,15 @@
-﻿using Api_AgViagem.Models.Entidades;
-using Api_AgViagem.Models.Enums;
-using System.ComponentModel.DataAnnotations;
-
-namespace Api_AgViagem.Models.Dto
+﻿namespace Api_AgViagem.Models.DTOs.Pagamento
 {
     public class PagamentoDto
     {
-
-        public Guid Id { get; set; } 
+        public Guid Id { get; set; }
         public Guid ReservaId { get; set; }
         public decimal Valor { get; set; }
-        public string MetodoPagamento { get; set; } = "Cartao";
-        [Required]
-        [DataType(DataType.Date)]
-        public DateTime DataPagamento { get; set; } = DateTime.Now;
-       
-        public StatuPagamento Status { get; set; }
-
+        public string MetodoPagamento { get; set; } = string.Empty;
+        public DateTime DataPagamento { get; set; }
+        public string Status { get; set; } = string.Empty;
+        public int StatusCodigo { get; set; }
+        public string CodigoTransacao { get; set; } = string.Empty;
+        public string StatusDescricao { get; set; } = string.Empty;
     }
 }

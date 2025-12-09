@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Api_AgViagem.Migrations
 {
     /// <inheritdoc />
-    public partial class Conecteauth : Migration
+    public partial class InicialAuthic : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -74,7 +74,7 @@ namespace Api_AgViagem.Migrations
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     NomePacote = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Descricao = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    PrecoPorPessoa = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    Preco = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
                     Duracao = table.Column<int>(type: "int", nullable: false),
                     VagasDisponiveis = table.Column<int>(type: "int", nullable: false),
                     DestinoId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
@@ -202,6 +202,7 @@ namespace Api_AgViagem.Migrations
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     UsuarioId = table.Column<string>(type: "nvarchar(450)", nullable: true),
+                    DestinoId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     PacoteId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     DataReserva = table.Column<DateTime>(type: "datetime2", nullable: false),
                     DataViagem = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -234,7 +235,8 @@ namespace Api_AgViagem.Migrations
                     Valor = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
                     MetodoPagamento = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     DataPagamento = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    Status = table.Column<int>(type: "int", nullable: false)
+                    Status = table.Column<int>(type: "int", nullable: false),
+                    CodigoTransacao = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
                 {

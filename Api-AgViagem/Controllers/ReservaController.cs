@@ -24,7 +24,7 @@ namespace Api_AgViagem.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<ReservaDto>>> Listar()
+        public async Task<ActionResult<IEnumerable<ReservaDto>>> todasReservas()
         {
             var listarDomin = await _reserva.LisrtarReservaAsync();
             var Reservadto= _mapper.Map<List<ReservaDto>>(listarDomin);
@@ -34,7 +34,7 @@ namespace Api_AgViagem.Controllers
 
         [HttpGet]
         [Route("{id:guid}")]
-        public async Task<ActionResult<ReservaDto>> ListarId([FromRoute] Guid id)
+        public async Task<ActionResult<ReservaDto>> obterReserva([FromRoute] Guid id)
         {
             var listaDomin = await _reserva.ListarResevaIdAsync(id);
             if (listaDomin == null)
@@ -67,13 +67,14 @@ namespace Api_AgViagem.Controllers
                 {
                     Id = r.Id,
                     NomePacote = r.Pacote.NomePacote,
-                    NomeDestino = r.Pacote.Destino?.NomeCidade ?? "N/A",
+                    NomeCidade = r.Pacote.Destino?.NomeCidade ?? "N/A",
                     DataReserva = r.DataReserva,
                     DataViagem = r.DataViagem,
                     QuantidadePessoas = r.QuantidadePessoas,
                     ValorTotal = r.ValorTotal,
                     StatuReserva = r.StatuReserva,
-                    PagamentoConfirmado = r.Pagamento?.Status== StatuPagamento.Aprovado
+                    PagamentoConfirmado = r.Pagamento?.Status== StatuPagamento.Aprovado,
+                  //  StatuPagamento= r.Pagamento.Status
                 });
 
                 return Ok(resultado);
@@ -85,8 +86,8 @@ namespace Api_AgViagem.Controllers
         }
 
 
-        [HttpPost]
-        public async Task<ActionResult<ReservaResponseDto>> Adicionar([FromBody] CriarReservaDto dto )
+       [HttpPost]
+        public async Task<ActionResult<ReservaDto>> criarReserva ([FromBody] CriarReservaDto dto )
         {
             /* var ReservaDomin = _mapper.Map<Reserva>(Dto);
              ReservaDomin = await _reserva.CriarReservaAsync(ReservaDomin);
@@ -98,7 +99,7 @@ namespace Api_AgViagem.Controllers
 
             var reservaresponseDto = _mapper.Map<ReservaResponseDto>(reservaDomin);
 
-            return CreatedAtAction(nameof(ListarId), new { id = reservaresponseDto.Id }, reservaresponseDto);
+            return CreatedAtAction(nameof(obterReserva), new { id = reservaresponseDto.Id }, reservaresponseDto);
 
         }
 
@@ -116,7 +117,7 @@ namespace Api_AgViagem.Controllers
         [HttpDelete]
         [Route("{id:guid}")]
 
-        public async Task<ActionResult<ReservaDto>> Eliminar([FromRoute] Guid id)
+        public async Task<ActionResult<ReservaDto>> cancelarReserva([FromRoute] Guid id)
         {
             var ReservaDomin= await _reserva.DeletarReservaAsync(id);
             if(ReservaDomin == null)

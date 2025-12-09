@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Api_AgViagem.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20251105180052_Conecte auth")]
-    partial class Conecteauth
+    [Migration("20251207184954_Inicial Authic")]
+    partial class InicialAuthic
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -70,7 +70,7 @@ namespace Api_AgViagem.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<decimal>("PrecoPorPessoa")
+                    b.Property<decimal>("Preco")
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<int>("VagasDisponiveis")
@@ -88,6 +88,10 @@ namespace Api_AgViagem.Migrations
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("CodigoTransacao")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("DataPagamento")
                         .HasColumnType("datetime2");
@@ -124,6 +128,9 @@ namespace Api_AgViagem.Migrations
 
                     b.Property<DateTime>("DataViagem")
                         .HasColumnType("datetime2");
+
+                    b.Property<Guid>("DestinoId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("PacoteId")
                         .HasColumnType("uniqueidentifier");
