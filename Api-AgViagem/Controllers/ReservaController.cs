@@ -34,12 +34,12 @@ namespace Api_AgViagem.Controllers
 
         [HttpGet]
         [Route("{id:guid}")]
-        public async Task<ActionResult<ReservaDto>> obterReserva([FromRoute] Guid id)
+        public async Task<ActionResult<ReservaDto>> DetalhesReserva([FromRoute] Guid id)
         {
             var listaDomin = await _reserva.ListarResevaIdAsync(id);
             if (listaDomin == null)
             {
-                return BadRequest();
+                return BadRequest("Reserva não encontrada");
             }
             var ReservaDto = _mapper.Map<ReservaDto>(listaDomin);
 
@@ -66,15 +66,15 @@ namespace Api_AgViagem.Controllers
                 var resultado = reservas.Select(r => new MinhasReservasDto
                 {
                     Id = r.Id,
-                    NomePacote = r.Pacote.NomePacote,
-                    NomeCidade = r.Pacote.Destino?.NomeCidade ?? "N/A",
+                    NomePacote = r.Pacote?.NomePacote ?? "N/A",
+                    NomeCidade = r.Pacote?.Destino?.NomeCidade ?? "N/A",
                     DataReserva = r.DataReserva,
                     DataViagem = r.DataViagem,
                     QuantidadePessoas = r.QuantidadePessoas,
                     ValorTotal = r.ValorTotal,
                     StatuReserva = r.StatuReserva,
-                    PagamentoConfirmado = r.Pagamento?.Status== StatuPagamento.Aprovado,
-                  //  StatuPagamento= r.Pagamento.Status
+                    PagamentoConfirmado = r.Pagamento?.Status == StatuPagamento.Aprovado,
+                    //  StatuPagamento= r.Pagamento.Status
                 });
 
                 return Ok(resultado);
@@ -99,7 +99,7 @@ namespace Api_AgViagem.Controllers
 
             var reservaresponseDto = _mapper.Map<ReservaResponseDto>(reservaDomin);
 
-            return CreatedAtAction(nameof(obterReserva), new { id = reservaresponseDto.Id }, reservaresponseDto);
+            return CreatedAtAction(nameof(DetalhesReserva), new { id = reservaresponseDto.Id }, reservaresponseDto);
 
         }
 

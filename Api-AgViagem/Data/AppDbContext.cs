@@ -12,14 +12,11 @@ namespace Api_AgViagem.Data
         {
         }
 
-        // Adicione seus DbSets customizados aqui
-        // public DbSet<MinhaEntidade> MinhasEntidades { get; set; }
-
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
 
-            // Configurações customizadas para suas entidades
+            // ================= USUARIO =================
             builder.Entity<Usuario>(entity =>
             {
                 entity.Property(e => e.NomeUsuario)
@@ -29,7 +26,28 @@ namespace Api_AgViagem.Data
                       .HasDefaultValueSql("GETDATE()");
             });
 
-            // Renomear tabelas do Identity (opcional)
+            // ================= PACOTE =================
+            builder.Entity<Pacote>(entity =>
+            {
+                entity.Property(p => p.Preco)
+                      .HasPrecision(18, 2); // 🔹 FIX
+            });
+
+            // ================= PAGAMENTO =================
+            builder.Entity<Pagamento>(entity =>
+            {
+                entity.Property(p => p.Valor) 
+                      .HasPrecision(18, 2); // 🔹 FIX
+            }); 
+
+            // ================= RESERVA =================
+            builder.Entity<Reserva>(entity =>
+            {
+                entity.Property(r => r.ValorTotal)
+                      .HasPrecision(18, 2); // 🔹 FIX
+            });
+
+            // ================= IDENTITY TABLES =================
             builder.Entity<Usuario>().ToTable("Usuarios");
             builder.Entity<IdentityRole>().ToTable("Roles");
             builder.Entity<IdentityUserRole<string>>().ToTable("UsuarioRoles");
