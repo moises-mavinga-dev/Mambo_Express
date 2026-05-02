@@ -1,0 +1,6 @@
+@Mambo_Express_HostAddress = http://localhost:5291
+
+GET {{Mambo_Express_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
